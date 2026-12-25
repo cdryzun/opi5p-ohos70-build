@@ -184,7 +184,7 @@ def install_hpm_in_other_platform(name: str, operate: dict):
             )
 
     result = subprocess.run(
-        ["npm", "install", "--prefix", hash_dir], capture_output=True, text=True
+        ["npm", "install", "--legacy-peer-deps", "--prefix", hash_dir], capture_output=True, text=True
     )
     if result.returncode == 0:
         print("npm install completed in the {} directory.".format(hash_dir))
@@ -315,10 +315,12 @@ def npm_install(operate: dict, global_args: object) -> tuple:
             run_cmd(("rm -rf {}".format(node_modules_path)).split())
 
         if os.path.exists(full_code_path):
-            cmd = ["timeout", "-s", "9", npm_timeout, npm_tool_path, "install", "--registry", global_args.npm_registry,
+            cmd = ["timeout", "-s", "9", npm_timeout, npm_tool_path, "install", "--legacy-peer-deps", "--registry", global_args.npm_registry,
                    "--cache", npm_cache_dir]
             if global_args.host_platform == "darwin":
-                cmd = [npm_tool_path, "install", "--registry", global_args.npm_registry, "--cache", npm_cache_dir]
+                cmd = [npm_tool_path, "install", "--legacy-peer-deps", "--registry", global_args.npm_registry, "--cache", npm_cache_dir]
+            if "parse5" in full_code_path:
+                cmd.append("--ignore-scripts")
             if global_args.unsafe_perm:
                 cmd.append("--unsafe-perm")
             install_cmds.append(cmd)

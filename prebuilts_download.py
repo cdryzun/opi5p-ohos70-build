@@ -14,6 +14,11 @@
 # limitations under the License.
 
 import os
+
+import urllib.request as _ur
+_opener = _ur.build_opener()
+_opener.addheaders = [('User-Agent', 'Mozilla/5.0 (X11; Linux x86_64)')]
+_ur.install_opener(_opener)
 import sys
 import argparse
 import subprocess
